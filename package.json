@@ -1,0 +1,13 @@
+{
+  "name": "jzms-interview-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "高中信息技术教资面试逐字稿 · 本地文件存储服务",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
