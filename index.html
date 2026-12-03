@@ -196,6 +196,20 @@
   .topic.collapsed .expand-btn{color:var(--brand);border-color:#c7d6ee;background:var(--brand-soft);}
   .topic.editing{border-color:#bfd3f4;box-shadow:0 8px 22px rgba(37,99,235,.09);}
 
+  /* 返回顶部 */
+  .back-top{
+    position:fixed;right:22px;bottom:26px;z-index:40;
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid #c7d6ee;background:#fff;color:var(--brand);
+    font-size:18px;font-weight:700;cursor:pointer;
+    display:grid;place-items:center;
+    box-shadow:0 8px 22px rgba(16,32,64,.16);
+    opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s;
+  }
+  .back-top.on{opacity:1;visibility:visible;transform:none;}
+  .back-top:hover{background:var(--brand-soft);}
+  @media (max-width:640px){.back-top{right:14px;bottom:18px;width:40px;height:40px;}}
+
   /* 重点 / 难点 */
 
   /* 可编辑区域 */
@@ -395,6 +409,8 @@
 </div>
 
 <footer>本页面为备课框架，逐字稿内容待按"完整师生对话版"填充 · 2025—2026 上半年真题汇总</footer>
+
+<button id="backTop" class="back-top" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
 
 <script>
 /* ============ 数据 ============
@@ -6944,6 +6960,14 @@ window.addEventListener("resize", setTopHeight);
 
 window.addEventListener("hashchange", route);
 pullNotes().finally(() => { updateDoneStat(); route(); });
+
+/* 返回顶部：向下滚动后显示 */
+const backTop = document.getElementById("backTop");
+const toggleBackTop = () => backTop.classList.toggle("on", window.scrollY > 400);
+toggleBackTop();
+window.addEventListener("scroll", toggleBackTop, { passive: true });
+backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
 /* 板书图片点击放大 */
 document.addEventListener("click", e => {
   const fig = e.target.closest(".board-figure");
